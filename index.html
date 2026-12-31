@@ -1,1106 +1,496 @@
 <!DOCTYPE html>
-<html lang="bn" class="scroll-smooth">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md Yasin Hasan | Portfolio &amp; Admin Panel</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <!-- Google Fonts: Hind Siliguri & Inter -->
+  <title>Md Yasin Hasan — Portfolio</title>
+  <meta name="description" content="Md Yasin Hasan — Web Developer, WordPress, Graphic Design, Video Editing, Motion Graphics & Meta Ads Portfolio." />
+
+  <!-- Fonts: Hind Siliguri (Bangla) + Space Grotesk + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
-            en: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            forest: '#061311',
-            forestAlt: '#0b1c19',
-            forestCard: '#112924',
-            forestBorder: '#1c3f38',
-            emeraldAccent: '#10b981',
-            goldAccent: '#f59e0b',
-            crispText: '#f0fdf4',
-            mutedText: '#94b8b0',
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <style>
-    body {
-      background-color: #061311;
-      color: #f0fdf4;
-      font-family: 'Hind Siliguri', 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-    .glass-nav {
-      background: rgba(11, 28, 25, 0.90);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .glow-ring {
-      background: linear-gradient(135deg, #10b981, #f59e0b, #059669);
-      box-shadow: 0 0 42px rgba(16, 185, 129, 0.28), 0 0 70px rgba(245, 158, 11, 0.14);
-    }
-    .gradient-text {
-      background: linear-gradient(90deg, #10b981, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .card-hover {
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      border-color: rgba(16, 185, 129, 0.6);
-      box-shadow: 0 12px 30px -12px rgba(16, 185, 129, 0.28);
-    }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #061311; }
-    ::-webkit-scrollbar-thumb { background: #1c3f38; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="antialiased selection:bg-emeraldAccent/30 selection:text-white min-h-screen flex flex-col">
+<body>
+  <!-- Subtle Ambient Glow Background -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <!-- Toast Notifications -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[200] flex flex-col gap-2.5 max-w-sm w-full px-4 pointer-events-none"></div>
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Navbar -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-forestBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Logo & Brand -->
-        <a href="#home" class="flex items-center gap-3 group min-w-0">
-          <div id="nav-logo-wrapper" class="w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden border-2 border-emeraldAccent bg-forestCard flex items-center justify-center shrink-0 shadow-lg shadow-emeraldAccent/15">
-            <img id="nav-logo-img" src="" alt="Logo" class="w-full h-full object-cover hidden" />
-            <span id="nav-logo-fallback" class="text-emeraldAccent font-extrabold text-xs font-en tracking-tight">MYH</span>
-          </div>
-          <div class="truncate">
-            <div id="nav-brand-name" class="font-bold text-crispText text-base md:text-lg leading-tight truncate group-hover:text-emeraldAccent transition">Md Yasin Hasan</div>
-            <div class="text-[11px] text-mutedText truncate hidden sm:block">Full Stack Web Developer</div>
-          </div>
-        </a>
+  <!-- Header / Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-avatar" id="nav-logo-box">
+          <img id="nav-logo-img" src="" alt="Logo" hidden />
+          <span id="nav-logo-initials">MYH</span>
+        </span>
+        <span class="brand-meta">
+          <strong id="nav-name">Md Yasin Hasan</strong>
+          <small>Web • Design • Video</small>
+        </span>
+      </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mutedText">
-          <a href="#home" class="hover:text-emeraldAccent transition">Home</a>
-          <a href="#skills" class="hover:text-emeraldAccent transition">Skills</a>
-          <a href="#portfolio" class="hover:text-emeraldAccent transition">Portfolio</a>
-          <a href="#contact" class="hover:text-emeraldAccent transition">Contact</a>
-        </nav>
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home">হোম</a>
+        <a href="#portfolio">কাজসমূহ</a>
+        <a href="#skills">স্কিল</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
 
-        <!-- Locked Admin Button & Mobile Toggle -->
-        <div class="flex items-center gap-2">
-          <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-emeraldAccent/15 hover:bg-emeraldAccent text-emeraldAccent hover:text-forest border border-emeraldAccent/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
-            <i id="nav-admin-icon" class="fa-solid fa-lock"></i>
-            <span>Admin</span>
-          </button>
-          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-mutedText hover:bg-forestCard hover:text-crispText transition" aria-label="Menu">
-            <i class="fa-solid fa-bars text-lg"></i>
-          </button>
-        </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="open-admin-btn" title="লকড অ্যাডমিন প্যানেল খুলুন">
+          <i class="fa-solid fa-lock" id="nav-admin-icon"></i>
+          <span>Admin</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-hire">কাজ দিন</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
-    </div>
-
-    <!-- Mobile Navigation Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-forestBorder bg-forestAlt/98 px-4 py-3 space-y-1.5">
-      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-crispText hover:bg-forestCard">Home (হোম)</a>
-      <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-crispText hover:bg-forestCard">Skills (স্কিল ও সার্ভিস)</a>
-      <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-crispText hover:bg-forestCard">Portfolio (প্রজেক্ট)</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-crispText hover:bg-forestCard">Contact (যোগাযোগ)</a>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 pt-20 md:pt-24">
-
+  <main>
     <!-- Hero Section -->
-    <section id="home" class="relative overflow-hidden py-12 md:py-20">
-      <div class="absolute top-6 left-1/4 w-72 h-72 bg-emeraldAccent/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-goldAccent/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          <!-- Left Text -->
-          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forestCard border border-forestBorder text-xs sm:text-sm font-medium text-emeraldAccent">
-              <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
-              <span>Build • Develop • Grow</span>
-            </div>
-
-            <div class="space-y-2.5">
-              <p class="text-mutedText text-base sm:text-lg font-medium">আসসালামু আলাইকুম, আমি</p>
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-crispText">
-                <span id="hero-name" class="gradient-text">Md Yasin Hasan</span>
-              </h1>
-              <h2 class="text-xl sm:text-2xl font-semibold text-crispText/90">
-                Full Stack Web Developer &amp; Creative Specialist
-              </h2>
-              <p class="text-goldAccent text-sm sm:text-base font-medium">
-                Clean Code • Fast Performance • Responsive Design • User Focused
-              </p>
-              <p id="hero-bio" class="text-mutedText text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-1">
-                আমি আধুনিক ও রেসপন্সিভ ওয়েবসাইট তৈরির পাশাপাশি WordPress, Graphic Design, Video Editing, Motion Graphics এবং Meta Ads মার্কেটিং নিয়ে কাজ করি।
-              </p>
-            </div>
-
-            <!-- Skill Pills -->
-            <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30"><i class="fa-solid fa-code mr-1.5"></i>Web Dev</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"><i class="fa-brands fa-wordpress mr-1.5"></i>WordPress</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-goldAccent/15 text-goldAccent border border-goldAccent/30"><i class="fa-solid fa-pen-nib mr-1.5"></i>Graphics</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30"><i class="fa-solid fa-clapperboard mr-1.5"></i>Video Edit</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30"><i class="fa-brands fa-meta mr-1.5"></i>Meta Ads</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-lime-400/15 text-lime-300 border border-lime-400/30"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Motion</span>
-            </div>
-
-            <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-3">
-              <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emeraldAccent to-goldAccent text-forest font-bold text-sm sm:text-base shadow-lg shadow-emeraldAccent/20 hover:opacity-95 transition">
-                <i class="fa-solid fa-briefcase"></i> আমার কাজ দেখুন
-              </a>
-              <a id="hero-wa-btn" href="https://wa.me/8801624469705" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-forestCard hover:bg-forestAlt text-crispText font-semibold text-sm sm:text-base border border-forestBorder hover:border-emeraldAccent transition">
-                <i class="fa-brands fa-whatsapp text-emeraldAccent text-lg"></i> WhatsApp-এ যোগাযোগ
-              </a>
-            </div>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-badge">নতুন প্রজেক্টের জন্য উপলব্ধ</span>
           </div>
 
-          <!-- Right Glowing Circular Portrait -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px]">
-              <div class="w-full h-full rounded-full p-2 glow-ring">
-                <div class="w-full h-full rounded-full overflow-hidden bg-forestCard border-4 border-forest flex flex-col items-center justify-center relative">
-                  <img id="hero-profile-img" src="" alt="Md Yasin Hasan" class="w-full h-full object-cover hidden" />
-                  <div id="hero-profile-fallback" class="flex flex-col items-center justify-center text-center p-4">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-forestAlt flex items-center justify-center border border-emeraldAccent/40 mb-3 shadow-inner">
-                      <i class="fa-solid fa-user-tie text-5xl sm:text-6xl text-emeraldAccent"></i>
-                    </div>
-                    <p id="hero-fallback-name" class="font-bold text-crispText text-lg">Md Yasin Hasan</p>
-                    <p class="text-xs text-goldAccent mt-1">Admin → প্রোফাইল ও ছবি থেকে ছবি বসান</p>
+          <p class="hero-greet">আসসালামু আলাইকুম, আমি</p>
+          <h1 class="hero-title">
+            <span id="hero-name" class="text-gradient">Md Yasin Hasan</span>
+          </h1>
+          <p class="hero-role" id="hero-role">Full Stack Web Developer &amp; Creative Specialist</p>
+          <p class="hero-tagline" id="hero-tagline">Clean Code • Fast Performance • Cinematic Edits • Results Driven</p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-pills" aria-label="Core Expertise">
+            <span class="mini-pill pill-emerald"><i class="fa-solid fa-code"></i> Web Dev</span>
+            <span class="mini-pill pill-teal"><i class="fa-brands fa-wordpress"></i> WordPress</span>
+            <span class="mini-pill pill-gold"><i class="fa-solid fa-pen-nib"></i> Graphics</span>
+            <span class="mini-pill pill-amber"><i class="fa-solid fa-clapperboard"></i> Video Edit</span>
+            <span class="mini-pill pill-lime"><i class="fa-solid fa-wand-magic-sparkles"></i> Motion</span>
+            <span class="mini-pill pill-mint"><i class="fa-brands fa-meta"></i> Meta Ads</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-play"></i>
+              <span>আমার কাজ দেখুন</span>
+            </a>
+            <a href="https://wa.me/8801624469705" id="hero-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp-এ কথা বলুন</span>
+            </a>
+          </div>
+
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <!-- Portrait Showcase -->
+        <div class="hero-visual reveal">
+          <div class="portrait-stage">
+            <div class="portrait-ring">
+              <div class="portrait-inner">
+                <img id="hero-profile-img" src="" alt="Md Yasin Hasan" hidden />
+                <div class="portrait-fallback" id="hero-profile-fallback">
+                  <div class="fallback-icon">
+                    <i class="fa-solid fa-user-tie"></i>
                   </div>
+                  <strong id="hero-fallback-name">Md Yasin Hasan</strong>
+                  <span>images/profile.jpg বসিয়ে ছবি যোগ করুন</span>
                 </div>
               </div>
-              <!-- Floating Badge -->
-              <div class="absolute -bottom-2 right-2 sm:right-6 px-3.5 py-2 rounded-xl bg-forestCard/95 border border-forestBorder shadow-xl flex items-center gap-2">
-                <i class="fa-solid fa-location-dot text-goldAccent"></i>
-                <span id="hero-location-badge" class="text-xs font-semibold text-crispText">লক্ষ্মীপুর, বাংলাদেশ</span>
-              </div>
+            </div>
+
+            <div class="float-chip chip-top">
+              <i class="fa-solid fa-film"></i>
+              <span>Premiere &amp; AE</span>
+            </div>
+
+            <div class="float-chip chip-side">
+              <i class="fa-solid fa-code"></i>
+              <span>Web &amp; WP</span>
+            </div>
+
+            <div class="float-chip chip-bottom">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="hero-location">লক্ষ্মীপুর, বাংলাদেশ</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-16 md:py-20 bg-forestAlt border-y border-forestBorder">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-goldAccent text-xs sm:text-sm font-semibold uppercase tracking-widest">My Expertise</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-crispText mt-2">আমার <span class="gradient-text">স্কিল ও সার্ভিস</span></h2>
-          <p class="text-mutedText mt-3 text-sm sm:text-base">আধুনিক প্রযুক্তি ও ক্রিয়েটিভ টুলস ব্যবহার করে আমি যেসব সেবা দিয়ে থাকি</p>
+    <!-- Portfolio / Works Section -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Selected Works</span>
+            <h2 class="section-title">আমার <span class="text-gradient">কাজ ও প্রজেক্ট</span></h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-sub">প্রতিটি স্কিলের কাজ আলাদা ক্যাটাগরিতে দেখুন। কার্ডে ক্লিক করলেই ভিডিও বা ছবি চালু হবে।</p>
+            <button type="button" class="btn btn-glass btn-sm" id="open-admin-btn-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Admin থেকে কাজ যোগ</span>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-code"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">Web Development</h3>
-            <p class="text-mutedText text-sm leading-relaxed">HTML, CSS, JavaScript, Git, GitHub ও VS Code দিয়ে দ্রুত ও রেসপন্সিভ ওয়েবসাইট তৈরি।</p>
-          </div>
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-goldAccent/15 text-goldAccent flex items-center justify-center text-2xl mb-4"><i class="fa-brands fa-wordpress"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">WordPress</h3>
-            <p class="text-mutedText text-sm leading-relaxed">Elementor, WooCommerce ও Flatsome থিম দিয়ে ই-কমার্স ও বিজনেস ওয়েবসাইট।</p>
-          </div>
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-teal-400/15 text-teal-300 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-pen-nib"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">Graphic Design</h3>
-            <p class="text-mutedText text-sm leading-relaxed">Adobe Photoshop, Illustrator ও Figma ব্যবহার করে ব্র্যান্ডিং, লোগো ও সোশ্যাল মিডিয়া ডিজাইন।</p>
-          </div>
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-film"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">Video Editing</h3>
-            <p class="text-mutedText text-sm leading-relaxed">Adobe Premiere Pro দিয়ে প্রমোশনাল, রিলস ও প্রফেশনাল স্টোরিটেলিং ভিডিও এডিটিং।</p>
-          </div>
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">Motion Graphics</h3>
-            <p class="text-mutedText text-sm leading-relaxed">Adobe After Effects দিয়ে আকর্ষণীয় অ্যানিমেশন, ইন্ট্রো ও ভিজ্যুয়াল ইফেক্ট।</p>
-          </div>
-          <div class="bg-forestCard border border-forestBorder rounded-2xl p-6 card-hover">
-            <div class="w-12 h-12 rounded-xl bg-lime-400/15 text-lime-300 flex items-center justify-center text-2xl mb-4"><i class="fa-brands fa-meta"></i></div>
-            <h3 class="text-xl font-bold text-crispText mb-2">Meta Ads &amp; Marketing</h3>
-            <p class="text-mutedText text-sm leading-relaxed">Meta Pixel সেটআপ, টার্গেটেড অ্যাড ক্যাম্পেইন ও সেলস বৃদ্ধির মার্কেটিং স্ট্র্যাটেজি।</p>
-          </div>
-        </div>
+        <!-- Category Filter Pills -->
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="ক্যাটাগরি অনুযায়ী কাজ দেখুন"></div>
+
+        <!-- Works Grid -->
+        <div class="works-grid" id="works-grid"></div>
       </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-16 md:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="text-goldAccent text-xs sm:text-sm font-semibold uppercase tracking-widest">My Portfolio</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-crispText mt-2">আমার <span class="gradient-text">প্রজেক্টসমূহ</span></h2>
-          </div>
-          <p class="text-mutedText text-sm">নতুন কাজ যোগ করতে বা পরিবর্তন করতে <button onclick="openAdminModal()" class="text-emeraldAccent underline font-semibold cursor-pointer">Admin Panel</button> ব্যবহার করুন।</p>
+    <!-- Skills & Services Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Expertise &amp; Services</span>
+          <h2 class="section-title">আমার <span class="text-gradient">স্কিল ও সার্ভিস</span></h2>
+          <p class="section-sub">আধুনিক প্রযুক্তি ও ক্রিয়েটিভ টুলস দিয়ে আপনার আইডিয়াকে বাস্তবে রূপ দিই।</p>
         </div>
 
-        <!-- Filter Tabs -->
-        <div id="filter-tabs" class="flex flex-wrap gap-2 mb-10"></div>
-
-        <!-- Projects Grid -->
-        <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div class="services-grid" id="services-grid"></div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16 md:py-20 bg-forestAlt border-t border-forestBorder">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-goldAccent text-xs sm:text-sm font-semibold uppercase tracking-widest">Get In Touch</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-crispText mt-2">যোগাযোগ <span class="gradient-text">করুন</span></h2>
-          <p class="text-mutedText mt-3 text-sm sm:text-base">নিচের ফর্মে মেসেজ লিখলে তা সরাসরি আমার <strong class="text-emeraldAccent">WhatsApp</strong>-এ চলে যাবে। পাশাপাশি ইমেইলটি সবার দেখার জন্য এখানে দেওয়া আছে।</p>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="section-title">যোগাযোগ <span class="text-gradient">করুন</span></h2>
+          <p class="section-sub">আপনার প্রজেক্ট বা ভিডিওর কথা লিখলেই সরাসরি আমার WhatsApp-এ চলে যাবে।</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Contact Info Cards -->
-          <div class="lg:col-span-5 space-y-4">
-            <a id="contact-phone-card" href="https://wa.me/8801624469705" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-5 rounded-2xl bg-forestCard border border-forestBorder card-hover">
-              <div class="w-12 h-12 rounded-xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center text-2xl shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
-              <div class="min-w-0">
-                <div class="text-xs text-mutedText uppercase font-semibold">Phone / WhatsApp</div>
-                <div id="display-phone" class="text-crispText font-bold text-lg font-en">01624469705</div>
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <a id="contact-wa-card" href="https://wa.me/8801624469705" target="_blank" rel="noopener noreferrer" class="info-card">
+              <div class="info-icon icon-emerald"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="info-text">
+                <small>Phone / WhatsApp</small>
+                <strong id="display-phone" class="font-en">01624469705</strong>
               </div>
+              <i class="fa-solid fa-arrow-up-right-from-square info-arrow"></i>
             </a>
 
-            <a id="contact-email-card" href="mailto:mdyasinhasa234@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl bg-forestCard border border-forestBorder card-hover">
-              <div class="w-12 h-12 rounded-xl bg-goldAccent/15 text-goldAccent flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-envelope"></i></div>
-              <div class="min-w-0">
-                <div class="text-xs text-mutedText uppercase font-semibold">Email (সবার জন্য উন্মুক্ত)</div>
-                <div id="display-email" class="text-crispText font-semibold text-sm sm:text-base truncate font-en">mdyasinhasa234@gmail.com</div>
+            <div class="info-card">
+              <div class="info-icon icon-gold"><i class="fa-solid fa-envelope"></i></div>
+              <div class="info-text">
+                <small>Email</small>
+                <a id="display-email-link" href="mailto:mdyasinhasan234@gmail.com">
+                  <strong id="display-email" class="font-en">mdyasinhasan234@gmail.com</strong>
+                </a>
               </div>
-            </a>
-
-            <div class="flex items-center gap-4 p-5 rounded-2xl bg-forestCard border border-forestBorder">
-              <div class="w-12 h-12 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-location-dot"></i></div>
-              <div class="min-w-0">
-                <div class="text-xs text-mutedText uppercase font-semibold">Location</div>
-                <div id="display-location" class="text-crispText font-semibold text-sm sm:text-base">লক্ষ্মীপুর, চট্টগ্রাম বিভাগ, বাংলাদেশ</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- WhatsApp Contact Form -->
-          <div class="lg:col-span-7 bg-forestCard border border-forestBorder rounded-2xl p-6 sm:p-8">
-            <div class="flex items-center gap-2.5 mb-5">
-              <i class="fa-brands fa-whatsapp text-emeraldAccent text-2xl"></i>
-              <h3 class="text-xl font-bold text-crispText">WhatsApp-এ মেসেজ পাঠান</h3>
-            </div>
-            <form id="contact-form" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-medium text-mutedText mb-1.5">আপনার নাম *</label>
-                  <input type="text" id="contact-name" required placeholder="যেমন: রাকিব হাসান" class="w-full px-4 py-3 rounded-xl bg-forest border border-forestBorder text-crispText placeholder-mutedText/60 focus:outline-none focus:border-emeraldAccent text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-mutedText mb-1.5">সার্ভিস / বিষয় *</label>
-                  <input type="text" id="contact-subject" required placeholder="যেমন: WordPress ওয়েবসাইট" class="w-full px-4 py-3 rounded-xl bg-forest border border-forestBorder text-crispText placeholder-mutedText/60 focus:outline-none focus:border-emeraldAccent text-sm" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">আপনার মেসেজ *</label>
-                <textarea id="contact-message" rows="4" required placeholder="আপনার প্রজেক্ট বা প্রয়োজনের কথা বিস্তারিত লিখুন..." class="w-full px-4 py-3 rounded-xl bg-forest border border-forestBorder text-crispText placeholder-mutedText/60 focus:outline-none focus:border-emeraldAccent text-sm resize-none"></textarea>
-              </div>
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emeraldAccent hover:bg-emerald-400 text-forest font-bold text-sm transition cursor-pointer shadow-lg shadow-emeraldAccent/20">
-                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ মেসেজ পাঠান
+              <button type="button" class="copy-icon-btn" id="copy-email-btn" title="ইমেইল কপি করুন" aria-label="ইমেইল কপি করুন">
+                <i class="fa-regular fa-copy"></i>
               </button>
-              <p class="text-[11px] text-mutedText pt-1">সাবমিট করলে আপনার মেসেজসহ সরাসরি WhatsApp ওপেন হবে এবং একটি ব্যাকআপ অ্যাডমিন ইনবক্সে সেভ থাকবে।</p>
-            </form>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-teal"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="info-text">
+                <small>ঠিকানা</small>
+                <strong id="display-location">লক্ষ্মীপুর, চট্টগ্রাম বিভাগ, বাংলাদেশ</strong>
+              </div>
+            </div>
+
+            <a id="contact-github-card" href="https://github.com/mdyasinhasan234-web" target="_blank" rel="noopener noreferrer" class="info-card">
+              <div class="info-icon icon-mint"><i class="fa-brands fa-github"></i></div>
+              <div class="info-text">
+                <small>GitHub</small>
+                <strong class="font-en" id="display-github">mdyasinhasan234-web</strong>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square info-arrow"></i>
+            </a>
           </div>
+
+          <form id="contact-form" class="contact-form">
+            <h3><i class="fa-brands fa-whatsapp"></i> সরাসরি WhatsApp মেসেজ পাঠান</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="c-name">আপনার নাম</label>
+                <input type="text" id="c-name" required placeholder="যেমন: রাকিব হাসান" />
+              </div>
+              <div class="field">
+                <label for="c-service">কোন কাজ দরকার</label>
+                <select id="c-service">
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="WordPress">WordPress</option>
+                  <option value="Motion Graphics">Motion Graphics</option>
+                  <option value="Meta Ads">Meta Ads</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-msg">সংক্ষিপ্ত মেসেজ</label>
+              <textarea id="c-msg" rows="4" required placeholder="কাজটি সম্পর্কে সংক্ষেপে লিখুন..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp-এ পাঠান</span>
+            </button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-forestBorder bg-forest py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-mutedText">
-      <p>&copy; 2026 <span id="footer-name" class="text-crispText font-semibold">Md Yasin Hasan</span>. All Rights Reserved.</p>
-      <p id="footer-location">লক্ষ্মীপুর, চট্টগ্রাম বিভাগ, বাংলাদেশ</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year">2026</span> <strong id="footer-name">Md Yasin Hasan</strong>. All rights reserved.</p>
+      <div class="footer-right">
+        <span id="footer-location">লক্ষ্মীপুর, চট্টগ্রাম বিভাগ, বাংলাদেশ</span>
+        <a href="#top" class="back-top" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></a>
+      </div>
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
-  <div id="project-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeProjectModal()">
-    <div class="bg-forestCard border border-forestBorder rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
-      <div class="relative h-56 sm:h-72 bg-forest">
-        <img id="modal-img" src="" alt="Project" class="w-full h-full object-cover" />
-        <button onclick="closeProjectModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-forest/85 hover:bg-rose-600 text-white flex items-center justify-center transition cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <span id="modal-cat" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-emeraldAccent text-forest"></span>
-      </div>
-      <div class="p-6 space-y-4">
-        <h3 id="modal-title" class="text-2xl font-bold text-crispText"></h3>
-        <p id="modal-desc" class="text-mutedText text-sm sm:text-base leading-relaxed"></p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldAccent hover:bg-emerald-400 text-forest font-bold text-sm transition">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> লাইভ দেখুন
-          </a>
-          <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-forestAlt hover:bg-forest border border-forestBorder text-crispText font-semibold text-sm transition cursor-pointer">বন্ধ করুন</button>
+  <!-- Lightbox Modal (Video & Image Player) -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card modal-media-card">
+      <button type="button" class="modal-close" id="media-modal-close" aria-label="বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-stage" id="modal-stage"></div>
+      <div class="modal-meta-bar">
+        <div>
+          <span class="tag-pill" id="modal-category"></span>
+          <h3 id="modal-title"></h3>
         </div>
+        <a id="modal-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" hidden>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>সরাসরি খুলুন</span>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
-  <div id="admin-login-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeAdminLogin()">
-    <div class="bg-forestCard border border-forestBorder rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
-      <div class="text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center text-2xl mx-auto mb-3 border border-emeraldAccent/30">
-          <i class="fa-solid fa-lock"></i>
-        </div>
-        <h3 class="text-2xl font-bold text-crispText">Admin Lock</h3>
-        <p class="text-mutedText text-xs sm:text-sm mt-1">শুধুমাত্র অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন</p>
+  <!-- Admin Login Modal (Locked) -->
+  <div class="modal-backdrop" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+    <div class="modal-card modal-login-card">
+      <button type="button" class="modal-close" id="login-modal-close" aria-label="বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="login-head">
+        <div class="login-lock-badge"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 id="login-title">Admin Lock</h3>
+        <p>অ্যাডমিন প্যানেল খুলতে আপনার পাসওয়ার্ড দিন</p>
       </div>
-      <form id="admin-login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-mutedText mb-1.5">পাসওয়ার্ড (ডিফল্ট: <span class="text-goldAccent font-en font-semibold">admin123</span>)</label>
-          <input type="password" id="admin-pass-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-forest border border-forestBorder text-crispText placeholder-mutedText/60 focus:outline-none focus:border-emeraldAccent text-sm" />
+
+      <form id="admin-login-form" class="quick-form">
+        <div class="field">
+          <label for="admin-pass-input">পাসওয়ার্ড</label>
+          <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="••••••••" />
         </div>
-        <p id="login-error" class="text-rose-400 text-xs hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i>ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-emeraldAccent hover:bg-emerald-400 text-forest font-bold text-sm transition cursor-pointer">
-          <i class="fa-solid fa-right-to-bracket mr-1.5"></i> আনলক করুন
+        <p class="login-error" id="login-error" hidden>
+          <i class="fa-solid fa-circle-exclamation"></i> ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।
+        </p>
+        <button type="submit" class="btn btn-primary btn-lg btn-full">
+          <i class="fa-solid fa-lock-open"></i>
+          <span>আনলক করুন</span>
         </button>
       </form>
-      <button onclick="closeAdminLogin()" class="w-full mt-3 py-2 text-xs text-mutedText hover:text-crispText transition cursor-pointer">বাতিল করুন</button>
+      <p class="login-note">নোট: GitHub Pages স্ট্যাটিক হওয়ায় এই লকটি ব্রাউজার-ভিত্তিক UI লক। সবাইকে দেখানোর পরিবর্তন সেভ করতে নিচের <strong>work.js</strong> ডাউনলোড করে GitHub-এ আপলোড করতে হবে।</p>
     </div>
   </div>
 
   <!-- Admin Dashboard Modal -->
-  <div id="admin-dashboard-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
-    <div class="bg-forestCard border border-forestBorder rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Header -->
-      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-forestBorder bg-forestAlt">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center border border-emeraldAccent/30">
-            <i class="fa-solid fa-lock-open"></i>
-          </div>
+  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
+    <div class="modal-card modal-admin-card">
+      <div class="admin-header">
+        <div class="admin-header-left">
+          <div class="quick-icon"><i class="fa-solid fa-lock-open"></i></div>
           <div>
-            <h3 class="font-bold text-crispText text-base sm:text-lg leading-tight">Admin Dashboard</h3>
-            <p class="text-[11px] text-mutedText">প্রজেক্ট, প্রোফাইল, ছবি, ইনবক্স ও পাসওয়ার্ড কন্ট্রোল</p>
+            <h3 id="admin-title">Admin Panel</h3>
+            <p>সব স্কিলের কাজ, ভিডিও, ছবি ও প্রোফাইল সহজে ম্যানেজ করুন</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 text-xs font-semibold transition cursor-pointer">
-            <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+        <div class="admin-header-right">
+          <button type="button" class="btn btn-danger-soft btn-sm" id="admin-logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>লক করুন</span>
           </button>
-          <button onclick="closeAdminDashboard()" class="w-9 h-9 rounded-lg bg-forestCard hover:bg-forest border border-forestBorder text-mutedText hover:text-crispText flex items-center justify-center transition cursor-pointer">
+          <button type="button" class="icon-close-btn" id="admin-modal-close" aria-label="বন্ধ করুন">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex flex-wrap gap-2 px-5 sm:px-6 py-3 border-b border-forestBorder bg-forest/50">
-        <button data-tab="projects" onclick="switchAdminTab('projects')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emeraldAccent text-forest transition cursor-pointer">
-          <i class="fa-solid fa-briefcase mr-1"></i> প্রজেক্ট ম্যানেজমেন্ট (<span id="count-projects">0</span>)
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="add">
+          <i class="fa-solid fa-circle-plus"></i> নতুন কাজ যোগ
         </button>
-        <button data-tab="profile" onclick="switchAdminTab('profile')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forestAlt text-mutedText hover:text-crispText transition cursor-pointer">
-          <i class="fa-solid fa-image mr-1"></i> প্রোফাইল ও ছবি
+        <button type="button" class="admin-tab" data-admin-tab="list">
+          <i class="fa-solid fa-layer-group"></i> সব কাজ (<span id="admin-works-count">0</span>)
         </button>
-        <button data-tab="inbox" onclick="switchAdminTab('inbox')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forestAlt text-mutedText hover:text-crispText transition cursor-pointer">
-          <i class="fa-solid fa-inbox mr-1"></i> ইনবক্স (<span id="count-messages">0</span>)
+        <button type="button" class="admin-tab" data-admin-tab="profile">
+          <i class="fa-solid fa-user-pen"></i> প্রোফাইল
         </button>
-        <button data-tab="security" onclick="switchAdminTab('security')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forestAlt text-mutedText hover:text-crispText transition cursor-pointer">
-          <i class="fa-solid fa-key mr-1"></i> সিকিউরিটি
+        <button type="button" class="admin-tab" data-admin-tab="security">
+          <i class="fa-solid fa-key"></i> পাসওয়ার্ড
         </button>
       </div>
 
-      <!-- Body -->
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
-        <!-- Tab 1: Projects Management -->
-        <div id="admin-tab-projects" class="admin-tab-panel space-y-6">
-          <form id="project-form" class="space-y-4 bg-forestAlt p-4 sm:p-5 rounded-2xl border border-forestBorder">
-            <h4 id="project-form-heading" class="font-bold text-goldAccent text-sm sm:text-base">নতুন প্রজেক্ট যোগ করুন</h4>
-            <input type="hidden" id="edit-project-id" value="" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">প্রজেক্টের নাম (Title) *</label>
-                <input type="text" id="p-title" required placeholder="যেমন: E-Commerce Website" class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">ক্যাটাগরি *</label>
-                <select id="p-category" class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent">
-                  <option value="Web Dev">Web Dev</option>
-                  <option value="WordPress">WordPress</option>
-                  <option value="Graphics">Graphics</option>
-                  <option value="Video Edit">Video Edit</option>
-                  <option value="Meta Ads">Meta Ads</option>
-                  <option value="Motion">Motion</option>
-                </select>
-              </div>
+      <div class="admin-body">
+        <!-- Tab 1: Ultra-Simple Add Work -->
+        <div class="admin-panel" id="panel-add">
+          <div class="quick-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>
+              <strong>একদম সহজ:</strong> লম্বা কোনো বিবরণ লিখতে হবে না! শুধু স্কিল সিলেক্ট করুন, ভিডিও/ছবির লিংক দিন, আর ১ লাইনের নাম লিখে সেভ করুন। <strong>পৃথিবীর সবাইকে দেখাতে</strong> নিচের <strong>“work.js ডাউনলোড”</strong> বাটনে ক্লিক করে ফাইলটা GitHub রিপোতে আপলোড করে Commit দিন।
+            </span>
+          </div>
+
+          <form id="quick-form" class="quick-form">
+            <input type="hidden" id="edit-index" value="" />
+            <div class="field">
+              <label>১. কোন স্কিলের কাজ?</label>
+              <div class="cat-picker" id="quick-cat-picker"></div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">ছবি আপলোড (ডিভাইস থেকে)</label>
-                <input type="file" id="p-image-file" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-forest border border-forestBorder text-mutedText text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emeraldAccent/20 file:text-emeraldAccent file:font-semibold" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">অথবা ছবির লিংক (URL)</label>
-                <input type="url" id="p-image-url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
+            <div class="field">
+              <label for="q-media">২. ভিডিও / ছবি / প্রজেক্ট লিংক</label>
+              <input type="text" id="q-media" required placeholder="YouTube / Shorts / Drive / videos/clip.mp4 / ছবির লিংক" />
+              <small class="field-hint" id="q-media-hint">YouTube, Google Drive (Anyone with link), MP4 বা ছবির লিংক দিলেই নিজে থেকেই চিনে নেবে।</small>
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-mutedText mb-1.5">লাইভ লিংক (Optional)</label>
-              <input type="url" id="p-link" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
+            <div class="field">
+              <label for="q-title">৩. ১ লাইনে লিখুন এটা কী কাজ</label>
+              <input type="text" id="q-title" required placeholder="যেমন: নতুন রিলস এডিট — Premiere Pro" />
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-mutedText mb-1.5">বিবরণ (Description) *</label>
-              <textarea id="p-desc" rows="3" required placeholder="কাজটি সম্পর্কে সংক্ষিপ্ত বিবরণ..." class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent resize-none"></textarea>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-              <button type="submit" id="btn-save-project" class="px-6 py-2.5 rounded-xl bg-emeraldAccent hover:bg-emerald-400 text-forest font-bold text-sm transition cursor-pointer">
-                <i class="fa-solid fa-floppy-disk mr-1.5"></i> প্রজেক্ট সেভ করুন
+            <div class="quick-actions-inline">
+              <button type="submit" class="btn btn-primary" id="q-submit-btn">
+                <i class="fa-solid fa-plus"></i>
+                <span>লিস্টে যোগ করুন</span>
               </button>
-              <button type="button" id="btn-cancel-edit" onclick="resetProjectForm()" class="hidden px-5 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText font-semibold text-sm transition cursor-pointer">
-                বাতিল
+              <button type="button" class="btn btn-glass" id="q-test-btn">
+                <i class="fa-solid fa-play"></i>
+                <span>চালিয়ে দেখুন</span>
               </button>
+              <button type="button" class="btn btn-glass" id="q-cancel-edit" hidden>বাতিল</button>
             </div>
           </form>
 
-          <div>
-            <h4 class="font-bold text-crispText text-sm sm:text-base mb-3">সকল প্রজেক্ট</h4>
-            <div id="admin-projects-list" class="space-y-3"></div>
-          </div>
+          <pre class="code-preview" id="quick-code-preview" hidden></pre>
         </div>
 
-        <!-- Tab 2: Profile & Images -->
-        <div id="admin-tab-profile" class="admin-tab-panel hidden space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-forestAlt border border-forestBorder space-y-3">
-              <div class="font-bold text-goldAccent text-sm"><i class="fa-solid fa-icons mr-1.5"></i> লোগো আপলোড করুন</div>
-              <p class="text-xs text-mutedText">আপনার লোগো ফাইলটি সিলেক্ট করলেই সরাসরি নেভবারে সেট হয়ে যাবে।</p>
-              <input type="file" id="upload-logo-input" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-forest border border-forestBorder text-mutedText text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-goldAccent/20 file:text-goldAccent file:font-semibold" />
-              <button type="button" onclick="clearLogo()" class="text-xs text-rose-400 hover:underline cursor-pointer">ডিফল্ট লোগোতে ফিরিয়ে নিন</button>
-            </div>
+        <!-- Tab 2: Manage All Works -->
+        <div class="admin-panel" id="panel-list" hidden>
+          <div class="admin-filter-row" id="admin-cat-filter"></div>
+          <div class="admin-works-list" id="admin-works-list"></div>
+        </div>
 
-            <div class="p-4 rounded-2xl bg-forestAlt border border-forestBorder space-y-3">
-              <div class="font-bold text-emeraldAccent text-sm"><i class="fa-solid fa-user-circle mr-1.5"></i> প্রোফাইল ছবি আপলোড করুন</div>
-              <p class="text-xs text-mutedText">আপনার পোর্ট্রেট ছবিটি সিলেক্ট করলেই হিরো সেকশনের গোল ফ্রেমে বসে যাবে।</p>
-              <input type="file" id="upload-profile-input" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-forest border border-forestBorder text-mutedText text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emeraldAccent/20 file:text-emeraldAccent file:font-semibold" />
-              <button type="button" onclick="clearProfileImg()" class="text-xs text-rose-400 hover:underline cursor-pointer">ডিফল্ট প্লেসহোল্ডারে ফিরিয়ে নিন</button>
-            </div>
-          </div>
-
-          <form id="profile-form" class="space-y-4 bg-forestAlt p-4 sm:p-5 rounded-2xl border border-forestBorder">
-            <h4 class="font-bold text-crispText text-sm sm:text-base">ব্যক্তিগত তথ্য আপডেট করুন</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">নাম</label>
-                <input type="text" id="prof-name" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
+        <!-- Tab 3: Profile Settings -->
+        <div class="admin-panel" id="panel-profile" hidden>
+          <form id="profile-form" class="quick-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-name">আপনার নাম</label>
+                <input type="text" id="pf-name" required />
               </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">ফোন / WhatsApp</label>
-                <input type="text" id="prof-phone" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">ইমেইল</label>
-                <input type="email" id="prof-email" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">লোকেশন</label>
-                <input type="text" id="prof-location" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
+              <div class="field">
+                <label for="pf-phone">WhatsApp / ফোন</label>
+                <input type="text" id="pf-phone" required />
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-medium text-mutedText mb-1.5">সংক্ষিপ্ত পরিচিতি (Bio)</label>
-              <textarea id="prof-bio" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent resize-none"></textarea>
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-email">ইমেইল</label>
+                <input type="email" id="pf-email" required />
+              </div>
+              <div class="field">
+                <label for="pf-location">ঠিকানা</label>
+                <input type="text" id="pf-location" required />
+              </div>
             </div>
-            <button type="submit" class="px-6 py-2.5 rounded-xl bg-goldAccent hover:bg-amber-400 text-forest font-bold text-sm transition cursor-pointer">
-              <i class="fa-solid fa-floppy-disk mr-1.5"></i> প্রোফাইল সেভ করুন
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-profile-img">প্রোফাইল ছবি (ফাইল বা লিংক)</label>
+                <input type="text" id="pf-profile-img" placeholder="images/profile.jpg বা https://..." />
+              </div>
+              <div class="field">
+                <label for="pf-logo-img">লোগো (ফাইল বা লিংক)</label>
+                <input type="text" id="pf-logo-img" placeholder="images/logo.png বা https://..." />
+              </div>
+            </div>
+            <div class="field">
+              <label for="pf-bio">সংক্ষিপ্ত পরিচিতি</label>
+              <textarea id="pf-bio" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-check"></i>
+              <span>প্রোফাইল আপডেট করুন</span>
             </button>
           </form>
         </div>
 
-        <!-- Tab 3: Inbox Messages -->
-        <div id="admin-tab-inbox" class="admin-tab-panel hidden space-y-3">
-          <div id="admin-messages-list" class="space-y-3"></div>
+        <!-- Tab 4: Security -->
+        <div class="admin-panel" id="panel-security" hidden>
+          <form id="password-form" class="quick-form" style="max-width: 420px;">
+            <p class="field-hint" style="margin:0;">পাসওয়ার্ড পরিবর্তন করার পর নিচ থেকে <strong>work.js ডাউনলোড</strong> করে GitHub-এ আপলোড করলে নতুন পাসওয়ার্ড স্থায়ীভাবে সেট হয়ে যাবে।</p>
+            <div class="field">
+              <label for="pw-old">বর্তমান পাসওয়ার্ড</label>
+              <input type="password" id="pw-old" required />
+            </div>
+            <div class="field">
+              <label for="pw-new">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+              <input type="password" id="pw-new" required minlength="4" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>পাসওয়ার্ড বদলান</span>
+            </button>
+          </form>
         </div>
+      </div>
 
-        <!-- Tab 4: Security Settings -->
-        <div id="admin-tab-security" class="admin-tab-panel hidden">
-          <div class="max-w-md space-y-4 bg-forestAlt p-5 rounded-2xl border border-forestBorder">
-            <h4 class="text-lg font-bold text-crispText">অ্যাডমিন পাসওয়ার্ড পরিবর্তন করুন</h4>
-            <p class="text-xs text-mutedText">শুধুমাত্র আপনি যেন পোর্টফোলিও পরিবর্তন করতে পারেন, সেজন্য একটি শক্তিশালী পাসওয়ার্ড সেট করুন।</p>
-            <form id="password-change-form" class="space-y-4">
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">বর্তমান পাসওয়ার্ড *</label>
-                <input type="password" id="old-pass" required class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-mutedText mb-1.5">নতুন পাসওয়ার্ড *</label>
-                <input type="password" id="new-pass" required minlength="4" class="w-full px-4 py-2.5 rounded-xl bg-forest border border-forestBorder text-crispText text-sm focus:outline-none focus:border-emeraldAccent" />
-              </div>
-              <button type="submit" class="px-6 py-2.5 rounded-xl bg-emeraldAccent hover:bg-emerald-400 text-forest font-bold text-sm transition cursor-pointer">
-                <i class="fa-solid fa-shield-halved mr-1.5"></i> পাসওয়ার্ড আপডেট করুন
-              </button>
-            </form>
-          </div>
+      <!-- Sticky Export Footer -->
+      <div class="admin-footer">
+        <span class="export-status" id="export-status">সব পরিবর্তন সবাইকে দেখাতে GitHub-এ আপলোড করুন:</span>
+        <div class="admin-footer-btns">
+          <button type="button" class="btn btn-glass btn-sm" id="copy-workjs-btn">
+            <i class="fa-regular fa-copy"></i>
+            <span>১ লাইন কপি</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="download-workjs-btn">
+            <i class="fa-solid fa-download"></i>
+            <span>work.js ডাউনলোড</span>
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Application Script -->
-  <script>
-    const PROJECTS_KEY = 'yasin_emerald_projects_v1';
-    const PROFILE_KEY = 'yasin_emerald_profile_v1';
-    const MESSAGES_KEY = 'yasin_emerald_messages_v1';
-    const PASSWORD_KEY = 'yasin_emerald_admin_pass_v1';
-    const SESSION_KEY = 'yasin_emerald_admin_logged_v1';
-
-    const CATEGORIES = ['All', 'Web Dev', 'WordPress', 'Graphics', 'Video Edit', 'Meta Ads', 'Motion'];
-
-    const DEFAULT_PROFILE = {
-      name: 'Md Yasin Hasan',
-      phone: '01624469705',
-      email: 'mdyasinhasa234@gmail.com',
-      location: 'লক্ষ্মীপুর, চট্টগ্রাম বিভাগ, বাংলাদেশ',
-      bio: 'আমি আধুনিক ও রেসপন্সিভ ওয়েবসাইট তৈরির পাশাপাশি WordPress, Graphic Design, Video Editing, Motion Graphics এবং Meta Ads মার্কেটিং নিয়ে কাজ করি।',
-      logoImg: '',
-      profileImg: ''
-    };
-
-    const DEFAULT_PROJECTS = [
-      {
-        id: 'p1',
-        title: 'Modern Business Portfolio',
-        category: 'Web Dev',
-        image: 'https://placehold.co/600x360/112924/10b981?text=Web+Development',
-        description: 'HTML5, CSS3 ও JavaScript দিয়ে তৈরি দ্রুতগতির ও সম্পূর্ণ রেসপন্সিভ বিজনেস ও পোর্টফোলিও ওয়েবসাইট।',
-        link: '#'
-      },
-      {
-        id: 'p2',
-        title: 'WooCommerce E-Commerce Store',
-        category: 'WordPress',
-        image: 'https://placehold.co/600x360/112924/f59e0b?text=WordPress+Store',
-        description: 'Elementor ও Flatsome থিম ব্যবহার করে তৈরি পূর্ণাঙ্গ অনলাইন শপ ও সহজ চেকআউট সিস্টেম।',
-        link: '#'
-      },
-      {
-        id: 'p3',
-        title: 'Brand Logo & Promo Video',
-        category: 'Graphics',
-        image: 'https://placehold.co/600x360/112924/34d399?text=Graphic+Design',
-        description: 'Adobe Photoshop, Illustrator ও Premiere Pro দিয়ে তৈরি ব্র্যান্ড আইডেন্টিটি ও প্রমোশনাল ডিজাইন।',
-        link: '#'
-      }
-    ];
-
-    let currentCategory = 'All';
-    let uploadedProjectBase64 = '';
-
-    // Storage Helpers
-    function getProfile() {
-      try {
-        const saved = localStorage.getItem(PROFILE_KEY);
-        if (saved) return { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
-      } catch (e) {}
-      return { ...DEFAULT_PROFILE };
-    }
-
-    function saveProfile(prof) {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
-    }
-
-    function getProjects() {
-      try {
-        const saved = localStorage.getItem(PROJECTS_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      localStorage.setItem(PROJECTS_KEY, JSON.stringify(DEFAULT_PROJECTS));
-      return DEFAULT_PROJECTS;
-    }
-
-    function saveProjects(list) {
-      localStorage.setItem(PROJECTS_KEY, JSON.stringify(list));
-    }
-
-    function getMessages() {
-      try { return JSON.parse(localStorage.getItem(MESSAGES_KEY) || '[]'); }
-      catch (e) { return []; }
-    }
-
-    function saveMessages(list) {
-      localStorage.setItem(MESSAGES_KEY, JSON.stringify(list));
-    }
-
-    function getAdminPassword() {
-      return localStorage.getItem(PASSWORD_KEY) || 'admin123';
-    }
-
-    function isAdminLoggedIn() {
-      return sessionStorage.getItem(SESSION_KEY) === 'true';
-    }
-
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bg = type === 'error' ? 'bg-rose-600 border-rose-400' : 'bg-emerald-600 border-emerald-400';
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border text-white text-sm font-medium shadow-xl ${bg}`;
-      toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${msg}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => { toast.remove(); }, 3200);
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // Apply Profile to UI
-    function applyProfile() {
-      const prof = getProfile();
-      document.getElementById('nav-brand-name').textContent = prof.name;
-      document.getElementById('hero-name').textContent = prof.name;
-      document.getElementById('hero-fallback-name').textContent = prof.name;
-      document.getElementById('hero-bio').textContent = prof.bio;
-      document.getElementById('display-phone').textContent = prof.phone;
-      document.getElementById('display-email').textContent = prof.email;
-      document.getElementById('display-location').textContent = prof.location;
-      document.getElementById('footer-name').textContent = prof.name;
-      document.getElementById('footer-location').textContent = prof.location;
-
-      const waDigits = prof.phone.replace(/\D/g, '');
-      const waNumber = waDigits.startsWith('88') ? waDigits : '88' + waDigits;
-      document.getElementById('hero-wa-btn').href = 'https://wa.me/' + waNumber;
-      document.getElementById('contact-phone-card').href = 'https://wa.me/' + waNumber;
-      document.getElementById('contact-email-card').href = 'mailto:' + prof.email;
-
-      // Logo image
-      const navImg = document.getElementById('nav-logo-img');
-      const navFb = document.getElementById('nav-logo-fallback');
-      if (prof.logoImg) {
-        navImg.src = prof.logoImg;
-        navImg.classList.remove('hidden');
-        navFb.classList.add('hidden');
-      } else {
-        navImg.classList.add('hidden');
-        navFb.classList.remove('hidden');
-      }
-
-      // Hero Profile image
-      const heroImg = document.getElementById('hero-profile-img');
-      const heroFb = document.getElementById('hero-profile-fallback');
-      if (prof.profileImg) {
-        heroImg.src = prof.profileImg;
-        heroImg.classList.remove('hidden');
-        heroFb.classList.add('hidden');
-      } else {
-        heroImg.classList.add('hidden');
-        heroFb.classList.remove('hidden');
-      }
-    }
-
-    // Filter Tabs
-    function renderFilterTabs() {
-      const container = document.getElementById('filter-tabs');
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
-          currentCategory === cat
-            ? 'bg-emeraldAccent text-forest border-emeraldAccent shadow-lg shadow-emeraldAccent/20'
-            : 'bg-forestCard text-mutedText border-forestBorder hover:border-emeraldAccent/60 hover:text-crispText'
-        }">${cat}</button>
-      `).join('');
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      renderFilterTabs();
-      renderProjects();
-    }
-
-    // Render Portfolio Grid
-    function renderProjects() {
-      const grid = document.getElementById('projects-grid');
-      const projects = getProjects();
-      const filtered = currentCategory === 'All'
-        ? projects
-        : projects.filter(p => p.category === currentCategory);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-forestCard rounded-2xl border border-forestBorder text-mutedText">এই ক্যাটাগরিতে এখনো কোনো প্রজেক্ট যোগ করা হয়নি।</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <article onclick="openProjectModal('${p.id}')" class="bg-forestCard border border-forestBorder rounded-2xl overflow-hidden card-hover cursor-pointer flex flex-col">
-          <div class="relative h-48 bg-forest overflow-hidden">
-            <img src="${p.image || 'https://placehold.co/600x360/112924/10b981?text=Project'}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x360/112924/10b981?text=Project'" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-forest/90 text-goldAccent border border-goldAccent/30">${p.category}</span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col">
-            <h3 class="text-lg font-bold text-crispText mb-1.5 line-clamp-1">${p.title}</h3>
-            <p class="text-mutedText text-sm line-clamp-2 mb-4 flex-1">${p.description}</p>
-            <div class="flex items-center justify-between text-xs font-semibold text-emeraldAccent pt-2 border-t border-forestBorder">
-              <span>বিস্তারিত দেখুন</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // Project Detail Modal
-    function openProjectModal(id) {
-      const p = getProjects().find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('modal-img').src = p.image || 'https://placehold.co/600x360/112924/10b981?text=Project';
-      document.getElementById('modal-cat').textContent = p.category;
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-desc').textContent = p.description;
-      const linkBtn = document.getElementById('modal-link');
-      if (p.link && p.link !== '#') {
-        linkBtn.href = p.link;
-        linkBtn.classList.remove('hidden');
-      } else {
-        linkBtn.classList.add('hidden');
-      }
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // WhatsApp Contact Form Submit
-    document.getElementById('contact-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const subject = document.getElementById('contact-subject').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-
-      // Save backup in Admin Inbox
-      const msgs = getMessages();
-      msgs.unshift({
-        id: 'm' + Date.now(),
-        name,
-        subject,
-        message,
-        date: new Date().toLocaleString()
-      });
-      saveMessages(msgs);
-
-      // Build WhatsApp deep link using string concatenation
-      const prof = getProfile();
-      const rawPhone = prof.phone.replace(/\D/g, '');
-      const waPhone = rawPhone.startsWith('88') ? rawPhone : '88' + rawPhone;
-      const fullText = 'আসসালামু আলাইকুম ' + prof.name + ',\n'
-        + 'নাম: ' + name + '\n'
-        + 'বিষয়: ' + subject + '\n'
-        + 'মেসেজ: ' + message;
-      const waUrl = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(fullText);
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      e.target.reset();
-      showToast('WhatsApp ওপেন করা হয়েছে এবং ব্যাকআপ ইনবক্সে সেভ হয়েছে!');
-    });
-
-    // Admin Auth
-    function updateAdminLockIcon() {
-      document.getElementById('nav-admin-icon').className = isAdminLoggedIn()
-        ? 'fa-solid fa-lock-open text-goldAccent'
-        : 'fa-solid fa-lock';
-    }
-
-    function openAdminModal() {
-      if (isAdminLoggedIn()) {
-        openAdminDashboard();
-      } else {
-        document.getElementById('login-error').classList.add('hidden');
-        document.getElementById('admin-pass-input').value = '';
-        const m = document.getElementById('admin-login-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
-    }
-
-    function closeAdminLogin() {
-      const m = document.getElementById('admin-login-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    document.getElementById('admin-login-form').addEventListener('submit', e => {
-      e.preventDefault();
-      if (document.getElementById('admin-pass-input').value === getAdminPassword()) {
-        sessionStorage.setItem(SESSION_KEY, 'true');
-        updateAdminLockIcon();
-        closeAdminLogin();
-        openAdminDashboard();
-        showToast('অ্যাডমিন প্যানেল আনলক হয়েছে!');
-      } else {
-        document.getElementById('login-error').classList.remove('hidden');
-      }
-    });
-
-    function openAdminDashboard() {
-      refreshAdminData();
-      const prof = getProfile();
-      document.getElementById('prof-name').value = prof.name;
-      document.getElementById('prof-phone').value = prof.phone;
-      document.getElementById('prof-email').value = prof.email;
-      document.getElementById('prof-location').value = prof.location;
-      document.getElementById('prof-bio').value = prof.bio;
-      const m = document.getElementById('admin-dashboard-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeAdminDashboard() {
-      const m = document.getElementById('admin-dashboard-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function logoutAdmin() {
-      sessionStorage.removeItem(SESSION_KEY);
-      updateAdminLockIcon();
-      closeAdminDashboard();
-      showToast('সফলভাবে লগআউট হয়েছে।');
-    }
-
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('admin-tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.admin-tab-btn').forEach(b => {
-        b.className = b.dataset.tab === tab
-          ? 'admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emeraldAccent text-forest transition cursor-pointer'
-          : 'admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forestAlt text-mutedText hover:text-crispText transition cursor-pointer';
-      });
-    }
-
-    // Logo & Profile Uploads
-    document.getElementById('upload-logo-input').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const prof = getProfile();
-        prof.logoImg = ev.target.result;
-        saveProfile(prof);
-        applyProfile();
-        showToast('লোগো সফলভাবে আপলোড ও সেভ হয়েছে!');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function clearLogo() {
-      const prof = getProfile();
-      prof.logoImg = '';
-      saveProfile(prof);
-      applyProfile();
-      showToast('ডিফল্ট লোগো ফিরিয়ে আনা হয়েছে।');
-    }
-
-    document.getElementById('upload-profile-input').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const prof = getProfile();
-        prof.profileImg = ev.target.result;
-        saveProfile(prof);
-        applyProfile();
-        showToast('প্রোফাইল ছবি সফলভাবে আপলোড ও সেভ হয়েছে!');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function clearProfileImg() {
-      const prof = getProfile();
-      prof.profileImg = '';
-      saveProfile(prof);
-      applyProfile();
-      showToast('ডিফল্ট প্রোফাইল প্লেসহোল্ডার ফিরিয়ে আনা হয়েছে।');
-    }
-
-    // Save Profile Text Info
-    document.getElementById('profile-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const prof = getProfile();
-      prof.name = document.getElementById('prof-name').value.trim();
-      prof.phone = document.getElementById('prof-phone').value.trim();
-      prof.email = document.getElementById('prof-email').value.trim();
-      prof.location = document.getElementById('prof-location').value.trim();
-      prof.bio = document.getElementById('prof-bio').value.trim();
-      saveProfile(prof);
-      applyProfile();
-      showToast('প্রোফাইল তথ্য সফলভাবে আপডেট হয়েছে!');
-    });
-
-    // Project Image File Upload
-    document.getElementById('p-image-file').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) { uploadedProjectBase64 = ''; return; }
-      const reader = new FileReader();
-      reader.onload = ev => { uploadedProjectBase64 = ev.target.result; };
-      reader.readAsDataURL(file);
-    });
-
-    // Add / Edit Project
-    document.getElementById('project-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const editId = document.getElementById('edit-project-id').value;
-      const title = document.getElementById('p-title').value.trim();
-      const category = document.getElementById('p-category').value;
-      const imgUrl = document.getElementById('p-image-url').value.trim();
-      const link = document.getElementById('p-link').value.trim() || '#';
-      const description = document.getElementById('p-desc').value.trim();
-
-      const projects = getProjects();
-      const finalImg = uploadedProjectBase64 || imgUrl || 'https://placehold.co/600x360/112924/10b981?text=' + encodeURIComponent(category);
-
-      if (editId) {
-        const idx = projects.findIndex(p => p.id === editId);
-        if (idx !== -1) {
-          projects[idx] = {
-            ...projects[idx],
-            title,
-            category,
-            link,
-            description,
-            image: (uploadedProjectBase64 || imgUrl) ? finalImg : projects[idx].image
-          };
-          showToast('প্রজেক্ট আপডেট হয়েছে!');
-        }
-      } else {
-        projects.unshift({ id: 'p' + Date.now(), title, category, image: finalImg, link, description });
-        showToast('নতুন প্রজেক্ট যুক্ত হয়েছে!');
-      }
-
-      saveProjects(projects);
-      resetProjectForm();
-      renderProjects();
-      refreshAdminData();
-    });
-
-    function editProject(id) {
-      const p = getProjects().find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('edit-project-id').value = p.id;
-      document.getElementById('p-title').value = p.title;
-      document.getElementById('p-category').value = p.category;
-      document.getElementById('p-image-url').value = p.image.startsWith('data:') ? '' : p.image;
-      document.getElementById('p-link').value = p.link === '#' ? '' : p.link;
-      document.getElementById('p-desc').value = p.description;
-      uploadedProjectBase64 = '';
-      document.getElementById('project-form-heading').textContent = 'প্রজেক্ট এডিট করুন';
-      document.getElementById('btn-save-project').innerHTML = '<i class="fa-solid fa-pen-to-square mr-1.5"></i> আপডেট করুন';
-      document.getElementById('btn-cancel-edit').classList.remove('hidden');
-      switchAdminTab('projects');
-    }
-
-    function resetProjectForm() {
-      document.getElementById('project-form').reset();
-      document.getElementById('edit-project-id').value = '';
-      uploadedProjectBase64 = '';
-      document.getElementById('project-form-heading').textContent = 'নতুন প্রজেক্ট যোগ করুন';
-      document.getElementById('btn-save-project').innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> প্রজেক্ট সেভ করুন';
-      document.getElementById('btn-cancel-edit').classList.add('hidden');
-    }
-
-    function deleteProject(id) {
-      saveProjects(getProjects().filter(p => p.id !== id));
-      renderProjects();
-      refreshAdminData();
-      showToast('প্রজেক্ট ডিলিট করা হয়েছে।');
-    }
-
-    function deleteMessage(id) {
-      saveMessages(getMessages().filter(m => m.id !== id));
-      refreshAdminData();
-      showToast('মেসেজ ডিলিট করা হয়েছে।');
-    }
-
-    function refreshAdminData() {
-      const projects = getProjects();
-      const messages = getMessages();
-      document.getElementById('count-projects').textContent = projects.length;
-      document.getElementById('count-messages').textContent = messages.length;
-
-      document.getElementById('admin-projects-list').innerHTML = projects.length === 0
-        ? '<p class="text-mutedText text-sm text-center py-6">কোনো প্রজেক্ট নেই।</p>'
-        : projects.map(p => `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-forestAlt border border-forestBorder">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="${p.image}" alt="" class="w-16 h-12 rounded-lg object-cover bg-forest shrink-0" onerror="this.src='https://placehold.co/100x70/112924/10b981?text=Img'" />
-              <div class="min-w-0">
-                <div class="font-bold text-crispText text-sm truncate">${p.title}</div>
-                <div class="text-xs text-goldAccent">${p.category}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="editProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emeraldAccent/15 hover:bg-emeraldAccent text-emeraldAccent hover:text-forest text-xs font-semibold transition cursor-pointer"><i class="fa-solid fa-pen mr-1"></i> Edit</button>
-              <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-semibold transition cursor-pointer"><i class="fa-solid fa-trash mr-1"></i> Delete</button>
-            </div>
-          </div>
-        `).join('');
-
-      document.getElementById('admin-messages-list').innerHTML = messages.length === 0
-        ? '<p class="text-mutedText text-sm text-center py-6">এখনো কোনো মেসেজ আসেনি।</p>'
-        : messages.map(m => `
-          <div class="p-4 rounded-xl bg-forestAlt border border-forestBorder border-l-4 border-l-emeraldAccent space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="font-bold text-crispText text-sm">${m.name} <span class="text-xs font-normal text-goldAccent">(${m.subject})</span></div>
-                <div class="text-xs text-mutedText">${m.date}</div>
-              </div>
-              <button onclick="deleteMessage('${m.id}')" class="text-mutedText hover:text-rose-400 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
-            </div>
-            <p class="text-crispText/90 text-sm">${m.message}</p>
-          </div>
-        `).join('');
-    }
-
-    // Change Password
-    document.getElementById('password-change-form').addEventListener('submit', e => {
-      e.preventDefault();
-      if (document.getElementById('old-pass').value !== getAdminPassword()) {
-        showToast('বর্তমান পাসওয়ার্ড ভুল!', 'error');
-        return;
-      }
-      localStorage.setItem(PASSWORD_KEY, document.getElementById('new-pass').value);
-      e.target.reset();
-      showToast('অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
-    });
-
-    // Init
-    applyProfile();
-    updateAdminLockIcon();
-    renderFilterTabs();
-    renderProjects();
-  </script>
+  <!-- Editable data file first, then logic -->
+  <script src="work.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
